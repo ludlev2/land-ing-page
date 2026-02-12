@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Land — Get the Cash. Keep the Stocks. | Securities-Backed Lending</title>
+  <meta name="description" content="Borrow against your stock portfolio at 3-5% APY. No selling, no capital gains tax, no missing market upside. The smarter way to access cash." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Land — Get the Cash. Keep the Stocks." />
+  <meta property="og:description" content="Borrow against your stock portfolio at 3-5% APY. No selling, no capital gains tax." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tryland.eu" />
+  <link rel="canonical" href="https://tryland.eu" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Fonts: Outfit (geometric display) + Instrument Sans (refined body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ==================== NAV ==================== -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <svg class="nav__logo-icon" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#00C853"/>
+          <path d="M8 8h4v12H8V8zm8 4h4v8h-4v-8z" fill="#fff"/>
+        </svg>
+        <span class="nav__logo-text">Land</span>
+      </a>
+
+      <a href="https://tally.so/r/q4V1Md" target="_blank" rel="noopener" class="nav__cta btn btn--sm">Get Early Access</a>
+    </div>
+  </nav>
+
+
+  <!-- ==================== HERO — GRAPH IS THE HERO ==================== -->
+  <section class="hero section--dark" id="hero">
+    <div class="hero__bg">
+      <div class="hero__gradient"></div>
+      <div class="hero__grid-overlay"></div>
+    </div>
+
+    <div class="container hero__inner">
+      <!-- The graph IS the hero — title is drawn on the canvas -->
+      <div class="graph anim-fade-up" id="compGraph">
+        <div class="graph__canvas-wrap">
+          <canvas id="lineChart" width="1100" height="520"></canvas>
+          <div class="graph__tooltip" id="graphTooltip"></div>
+        </div>
+
+        <div class="graph__x-axis">
+          <span>2010</span><span>2012</span><span>2014</span><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span>
+        </div>
+      </div>
+
+      <p class="graph__caption anim-fade-up">$10,000 invested in the S&P 500 in 2010 — here's what each borrowing method actually costs you over 16 years.</p>
+
+      <div class="hero__actions anim-fade-up">
+        <a href="https://tally.so/r/q4V1Md" target="_blank" rel="noopener" class="btn btn--lg">Get Early Access</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== COMPARISON TABLE ==================== -->
+  <section class="compare section--dark" id="problem">
+    <div class="container">
+
+      <!-- COMPARISON TABLE (linked to graph) -->
+      <div class="compare__table-wrap anim-fade-up" id="compareTable">
+        <table class="compare__table">
+          <thead>
+            <tr>
+              <th class="compare__label-col"></th>
+              <th class="compare__col-header" data-col="land">
+                <div class="compare__provider compare__provider--land">
+                  <svg width="18" height="18" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#00C853"/><path d="M8 8h4v12H8V8zm8 4h4v8h-4v-8z" fill="#fff"/></svg>
+                  Land
+                </div>
+              </th>
+              <th class="compare__col-header" data-col="personal">
+                <div class="compare__provider">Personal Loan</div>
+              </th>
+              <th class="compare__col-header" data-col="credit">
+                <div class="compare__provider">Credit Card</div>
+              </th>
+              <th class="compare__col-header" data-col="sell">
+                <div class="compare__provider">Selling Stocks</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="compare__label">How it works</td>
+              <td data-col="land">Borrow against portfolio</td>
+              <td data-col="personal">Unsecured bank loan</td>
+              <td data-col="credit">Revolving credit line</td>
+              <td data-col="sell">Liquidate holdings</td>
+            </tr>
+            <tr>
+              <td class="compare__label">Annual rate</td>
+              <td data-col="land" class="compare__positive-text">3–5% APY</td>
+              <td data-col="personal" class="compare__negative-text">8–15% APR</td>
+              <td data-col="credit" class="compare__negative-text">18–29% APR</td>
+              <td data-col="sell">0% + capital gains</td>
+            </tr>
+            <tr>
+              <td class="compare__label">15-year total cost</td>
+              <td data-col="land" class="compare__positive-text">$4,500–7,500</td>
+              <td data-col="personal" class="compare__negative-text">$12,000–22,500</td>
+              <td data-col="credit" class="compare__negative-text">$27,000–43,500</td>
+              <td data-col="sell" class="compare__negative-text">$3,700 tax + $48,000 lost gains</td>
+            </tr>
+            <tr>
+              <td class="compare__label">Keep your stocks?</td>
+              <td data-col="land"><span class="compare__check"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#00C853"/><path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Yes</span></td>
+              <td data-col="personal"><span class="compare__na">N/A</span></td>
+              <td data-col="credit"><span class="compare__na">N/A</span></td>
+              <td data-col="sell"><span class="compare__x"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#FF3B30"/><path d="M6 6l6 6M12 6l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg> No</span></td>
+            </tr>
+            <tr>
+              <td class="compare__label">Market upside</td>
+              <td data-col="land"><span class="compare__check"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#00C853"/><path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 100%</span></td>
+              <td data-col="personal"><span class="compare__na">N/A</span></td>
+              <td data-col="credit"><span class="compare__na">N/A</span></td>
+              <td data-col="sell"><span class="compare__x"><svg width="16" height="16" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#FF3B30"/><path d="M6 6l6 6M12 6l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg> 0%</span></td>
+            </tr>
+            <tr>
+              <td class="compare__label">Time to cash</td>
+              <td data-col="land" class="compare__positive-text">Minutes</td>
+              <td data-col="personal">Days to weeks</td>
+              <td data-col="credit">Instant (if approved)</td>
+              <td data-col="sell">T+1 settlement</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== BROKERAGE COMPARISON ==================== -->
+  <section class="ranks section--light" id="rates">
+    <div class="container">
+      <h2 class="section-title anim-fade-up">2,500x lower minimums. Cheaper rates. Faster.</h2>
+      <p class="section-subtitle anim-fade-up">Securities-backed lending was built for the ultra-wealthy. We're changing that.</p>
+
+      <div class="ranks__grid anim-fade-up">
+        <!-- Land — #1 -->
+        <div class="ranks__card ranks__card--land">
+          <div class="ranks__rank">#1</div>
+          <div class="ranks__name">
+            <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#00C853"/><path d="M8 8h4v12H8V8zm8 4h4v8h-4v-8z" fill="#fff"/></svg>
+            Land
+          </div>
+          <div class="ranks__stats-row">
+            <div class="ranks__stat">
+              <span class="ranks__stat-value ranks__stat-value--green">3–5%</span>
+              <span class="ranks__stat-key">Borrow rate</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value ranks__stat-value--green">$10</span>
+              <span class="ranks__stat-key">Minimum</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value ranks__stat-value--green">Minutes</span>
+              <span class="ranks__stat-key">Time to cash</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value ranks__stat-value--green">Instant</span>
+              <span class="ranks__stat-key">Application</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- IBKR — #2 -->
+        <div class="ranks__card">
+          <div class="ranks__rank">#2</div>
+          <div class="ranks__name">Interactive Brokers</div>
+          <div class="ranks__stats-row">
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">5.8–6.8%</span>
+              <span class="ranks__stat-key">Borrow rate</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value ranks__stat-value--red">$25,000</span>
+              <span class="ranks__stat-key">Minimum</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">1–2 days</span>
+              <span class="ranks__stat-key">Time to cash</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">Online form</span>
+              <span class="ranks__stat-key">Application</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Goldman — #3 -->
+        <div class="ranks__card">
+          <div class="ranks__rank">#3</div>
+          <div class="ranks__name">Goldman Sachs</div>
+          <div class="ranks__stats-row">
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">6–8%</span>
+              <span class="ranks__stat-key">Borrow rate</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value ranks__stat-value--red">$100,000</span>
+              <span class="ranks__stat-key">Minimum</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">Days</span>
+              <span class="ranks__stat-key">Time to cash</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">Advisor</span>
+              <span class="ranks__stat-key">Application</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Schwab — #4 -->
+        <div class="ranks__card">
+          <div class="ranks__rank">#4</div>
+          <div class="ranks__name">Charles Schwab</div>
+          <div class="ranks__stats-row">
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">6.7–8.7%</span>
+              <span class="ranks__stat-key">Borrow rate</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value ranks__stat-value--red">$100,000</span>
+              <span class="ranks__stat-key">Minimum</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">Days</span>
+              <span class="ranks__stat-key">Time to cash</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">Phone/branch</span>
+              <span class="ranks__stat-key">Application</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Morgan Stanley — #5 -->
+        <div class="ranks__card">
+          <div class="ranks__rank">#5</div>
+          <div class="ranks__name">Morgan Stanley</div>
+          <div class="ranks__stats-row">
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">7–10%</span>
+              <span class="ranks__stat-key">Borrow rate</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value ranks__stat-value--red">$100,000</span>
+              <span class="ranks__stat-key">Minimum</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">Days</span>
+              <span class="ranks__stat-key">Time to cash</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">Advisor</span>
+              <span class="ranks__stat-key">Application</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- JP Morgan — #6 -->
+        <div class="ranks__card">
+          <div class="ranks__rank">#6</div>
+          <div class="ranks__name">JP Morgan</div>
+          <div class="ranks__stats-row">
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">6–9%</span>
+              <span class="ranks__stat-key">Borrow rate</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value ranks__stat-value--red">$250,000</span>
+              <span class="ranks__stat-key">Minimum</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">Days–weeks</span>
+              <span class="ranks__stat-key">Time to cash</span>
+            </div>
+            <div class="ranks__stat">
+              <span class="ranks__stat-value">Private bank</span>
+              <span class="ranks__stat-key">Application</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- ==================== FEATURES ==================== -->
+  <section class="features section--dark" id="features">
+    <div class="container">
+      <h2 class="section-title section-title--light anim-fade-up">More than just lending.</h2>
+      <p class="section-subtitle section-subtitle--light anim-fade-up">A complete financial platform, built around your portfolio.</p>
+
+      <div class="features__grid">
+        <div class="feature-card anim-fade-up">
+          <div class="feature-card__icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 20l6-6 4 4 10-10" stroke="#00C853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 8h6v6" stroke="#00C853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-card__title">24/7 Stock Trading</h3>
+          <p class="feature-card__desc">Trade evenings, weekends, holidays. Markets don't sleep. Neither should your access.</p>
+        </div>
+
+        <div class="feature-card anim-fade-up">
+          <div class="feature-card__icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10" stroke="#00C853" stroke-width="2.5"/><path d="M14 8v6l4 4" stroke="#00C853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-card__title">Securities-Backed Lending</h3>
+          <p class="feature-card__desc">Borrow at 3–5% APY against your portfolio. Keep your stocks. Keep your upside.</p>
+        </div>
+
+        <div class="feature-card anim-fade-up">
+          <div class="feature-card__icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4v20M8 10l6-6 6 6" stroke="#00C853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-card__title">High-Yield Savings</h3>
+          <p class="feature-card__desc">2–4% APY that compounds every second. Watch your balance grow in real-time.</p>
+        </div>
+
+        <div class="feature-card anim-fade-up">
+          <div class="feature-card__icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 14h8l2-6 4 12 2-6h8" stroke="#00C853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="feature-card__title">Peer Transfers</h3>
+          <p class="feature-card__desc">Send money to anyone on Land instantly. No fees. No friction.</p>
+        </div>
+
+        <div class="feature-card feature-card--soon anim-fade-up">
+          <span class="feature-card__badge">Coming Soon</span>
+          <div class="feature-card__icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="6" width="20" height="16" rx="3" stroke="#00C853" stroke-width="2.5"/><path d="M4 12h20" stroke="#00C853" stroke-width="2.5"/></svg>
+          </div>
+          <h3 class="feature-card__title">SEPA Bank Transfers</h3>
+          <p class="feature-card__desc">Direct bank top-up and withdrawal via SEPA. Low fees, fast settlement.</p>
+        </div>
+
+        <div class="feature-card feature-card--soon anim-fade-up">
+          <span class="feature-card__badge">Coming Soon</span>
+          <div class="feature-card__icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="8" width="24" height="16" rx="3" stroke="#00C853" stroke-width="2.5"/><circle cx="8" cy="20" r="1.5" fill="#00C853"/><path d="M2 14h24" stroke="#00C853" stroke-width="2.5"/></svg>
+          </div>
+          <h3 class="feature-card__title">Debit Card</h3>
+          <p class="feature-card__desc">Spend anywhere with your Land card. Backed by your portfolio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== TRUST ==================== -->
+  <section class="trust section--light" id="trust">
+    <div class="container">
+      <h2 class="section-title anim-fade-up">Built for trust.</h2>
+      <p class="section-subtitle anim-fade-up">Your money and your data are protected by the same standards that guard Europe's largest institutions.</p>
+
+      <div class="trust__items anim-fade-up">
+        <div class="trust__item">
+          <div class="trust__icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 3l10 5v8c0 6-4 11-10 13C10 27 6 22 6 16V8l10-5z" stroke="#00C853" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 16l3 3 7-7" stroke="#00C853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="trust__title">EU Regulated</h3>
+          <p class="trust__desc">Fully licensed and regulated within the European Union. Your investments are protected.</p>
+        </div>
+        <div class="trust__item">
+          <div class="trust__icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="12" width="24" height="16" rx="3" stroke="#00C853" stroke-width="2.5"/><path d="M10 12V8a6 6 0 1 1 12 0v4" stroke="#00C853" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="20" r="2" fill="#00C853"/></svg>
+          </div>
+          <h3 class="trust__title">Bank-Grade Encryption</h3>
+          <p class="trust__desc">256-bit AES encryption for data at rest. TLS 1.3 for data in transit. Zero compromises.</p>
+        </div>
+        <div class="trust__item">
+          <div class="trust__icon">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="12" r="5" stroke="#00C853" stroke-width="2.5"/><path d="M6 28c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="#00C853" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="trust__title">Segregated Accounts</h3>
+          <p class="trust__desc">Your assets are held in segregated accounts, separate from Land's operations. Always yours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== FAQ ==================== -->
+  <section class="faq section--light" id="faq">
+    <div class="container container--narrow">
+      <h2 class="section-title anim-fade-up">Frequently asked questions</h2>
+
+      <div class="faq__list anim-fade-up">
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span>What is securities-backed lending?</span>
+            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p>Securities-backed lending lets you borrow cash using your stock portfolio as collateral. You keep full ownership of your stocks — they stay in your account and continue to earn dividends and appreciate in value. You only pay interest on what you borrow, typically at much lower rates than credit cards or personal loans.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span>What happens if my portfolio value drops?</span>
+            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p>If your portfolio drops below the required collateral level, we'll notify you and give you time to either add more collateral, repay part of the loan, or take other action. We never sell your stocks without giving you advance notice and every opportunity to respond.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span>What stocks can I use as collateral?</span>
+            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p>We accept a wide range of publicly traded stocks and ETFs. The eligible securities and their loan-to-value ratios depend on factors like liquidity and market cap. When you connect your portfolio, we'll instantly show you how much you can borrow.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span>How quickly can I get cash?</span>
+            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p>Minutes. Once your portfolio is connected and your borrowing power is calculated, you can draw cash instantly. No credit checks, no paperwork, no waiting for bank approvals.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span>Is there a minimum portfolio size?</span>
+            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p>No. Unlike traditional securities-backed lending from big banks (which often requires $100K+), Land is built for everyone. Whether your portfolio is $1,000 or $1,000,000, you can borrow against it.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span>Is Land regulated?</span>
+            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p>Yes. Land is fully licensed and regulated within the European Union. We adhere to strict capital requirements, investor protection rules, and data privacy standards including GDPR.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__question" aria-expanded="false">
+            <span>What happens to my stocks while I'm borrowing?</span>
+            <svg class="faq__chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p>Nothing changes. Your stocks remain in your account and continue to earn dividends and appreciate in value. They're used as collateral for the loan, but you retain full ownership. You can still view them, and once you repay, the collateral is fully released.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== FINAL CTA ==================== -->
+  <section class="cta section--dark" id="cta">
+    <div class="cta__bg">
+      <div class="cta__glow"></div>
+    </div>
+    <div class="container cta__inner">
+      <h2 class="cta__title anim-fade-up">Stop selling.<br />Start borrowing.</h2>
+      <p class="cta__subtitle anim-fade-up">Join the waitlist for early access to Land.</p>
+      <a href="https://tally.so/r/q4V1Md" target="_blank" rel="noopener" class="btn btn--lg cta__btn anim-fade-up">Get Early Access</a>
+      <p class="cta__note anim-fade-up">No commitment. No credit check to join.</p>
+    </div>
+  </section>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer section--dark">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="nav__logo">
+          <svg class="nav__logo-icon" width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="6" fill="#00C853"/>
+            <path d="M8 8h4v12H8V8zm8 4h4v8h-4v-8z" fill="#fff"/>
+          </svg>
+          <span class="nav__logo-text">Land</span>
+        </a>
+        <p class="footer__tagline">The smarter way to access cash.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Product</h4>
+        <a href="#features" class="footer__link">Features</a>
+        <a href="#compare" class="footer__link">Compare</a>
+        <a href="#rates" class="footer__link">Rates</a>
+        <a href="#faq" class="footer__link">FAQ</a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Company</h4>
+        <a href="#" class="footer__link">About</a>
+        <a href="#" class="footer__link">Blog</a>
+        <a href="#" class="footer__link">Careers</a>
+        <a href="#" class="footer__link">Press</a>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__heading">Legal</h4>
+        <a href="#" class="footer__link">Terms of Service</a>
+        <a href="#" class="footer__link">Privacy Policy</a>
+        <a href="#" class="footer__link">Imprint</a>
+        <a href="#" class="footer__link">Cookie Policy</a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p class="footer__copyright">&copy; 2026 Land. All rights reserved.</p>
+      <p class="footer__disclaimer">Securities-backed lending involves risk. Interest rates are variable and depend on portfolio composition. Past performance does not guarantee future results. Comparison figures are illustrative and based on typical market rates. Land is regulated within the European Union.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
